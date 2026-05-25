@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Semiology Quiz • Ay Visal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+
+    background:
+    linear-gradient(rgba(255,255,255,0.88),rgba(255,255,255,0.88)),
+    url('https://images6.alphacoders.com/734/734230.png');
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+
+    min-height:100vh;
+    color:#111;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+header{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.badge{
+    display:inline-block;
+    border:1px solid #111;
+    padding:8px 18px;
+    letter-spacing:3px;
+    font-size:12px;
+    margin-bottom:18px;
+    background:white;
+}
+
+h1{
+    font-size:72px;
+    font-weight:900;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#666;
+    font-size:16px;
+}
+
+.creator{
+    margin-top:12px;
+    font-size:14px;
+    color:#444;
+}
+
+.creator strong{
+    color:#000;
+}
+
+.quiz-box{
+    background:rgba(255,255,255,0.82);
+    backdrop-filter:blur(12px);
+
+    border:1px solid rgba(0,0,0,0.1);
+
+    padding:35px;
+    border-radius:28px;
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.score{
+    display:flex;
+    gap:12px;
+}
+
+.chip{
+    background:white;
+    padding:12px 18px;
+    border-radius:999px;
+    border:1px solid #ddd;
+    font-size:14px;
+}
+
+.progress{
+    width:100%;
+    height:8px;
+    background:#ddd;
+    border-radius:999px;
+    overflow:hidden;
+    margin-top:20px;
+}
+
+.progress-fill{
+    height:100%;
+    width:0%;
+    background:#111;
+    transition:0.3s;
+}
+
+.question-number{
+    margin-top:35px;
+    font-size:13px;
+    letter-spacing:2px;
+    color:#777;
+}
+
+.question{
+    margin-top:14px;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.4;
+}
+
+.options{
+    margin-top:30px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+
+.option{
+    width:100%;
+    border:none;
+    padding:22px;
+    border-radius:18px;
+    text-align:left;
+    background:white;
+    border:2px solid transparent;
+    cursor:pointer;
+
+    font-size:18px;
+    font-family:'Poppins',sans-serif;
+
+    transition:0.2s;
+}
+
+.option:hover{
+    transform:translateX(5px);
+    border-color:#111;
+}
+
+.correct{
+    background:#d4ffd8 !important;
+    border-color:green !important;
+}
+
+.wrong{
+    background:#ffd6d6 !important;
+    border-color:red !important;
+}
+
+.bottom{
+    margin-top:35px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+select{
+    padding:14px 18px;
+    border-radius:14px;
+    border:1px solid #ccc;
+    font-family:'Poppins',sans-serif;
+    font-size:15px;
+}
+
+button.next{
+    background:#111;
+    color:white;
+    border:none;
+    padding:16px 28px;
+    border-radius:16px;
+    cursor:pointer;
+    font-family:'Poppins',sans-serif;
+    font-size:15px;
+    transition:0.2s;
+}
+
+button.next:hover{
+    opacity:0.85;
+}
+
+.result{
+    text-align:center;
+    padding:40px 10px;
+}
+
+.result h2{
+    font-size:80px;
+    margin-bottom:10px;
+}
+
+.result p{
+    font-size:20px;
+    color:#555;
+}
+
+@media(max-width:768px){
+
+    h1{
+        font-size:48px;
+    }
+
+    .question{
+        font-size:24px;
+    }
+
+    .option{
+        font-size:16px;
+        padding:18px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+
+<div class="badge">MEDICAL EDUCATION</div>
+
+<h1>Semiology Quiz</h1>
+
+<div class="subtitle">
+Anime aesthetic inspired by Kazehaya ✨
+</div>
+
+<div class="creator">
+Created by <strong>Ay Visal</strong>
+</div>
+
+</header>
+
+<div class="quiz-box">
+
+<div class="topbar">
+
+<div class="score">
+<div class="chip">Correct: <span id="correct">0</span></div>
+<div class="chip">Wrong: <span id="wrong">0</span></div>
+</div>
+
+<select id="amount">
+<option value="10">10 Questions</option>
+<option value="20">20 Questions</option>
+<option value="50">50 Questions</option>
+<option value="150">150 Questions</option>
+</select>
+
+</div>
+
+<div class="progress">
+<div class="progress-fill" id="progressFill"></div>
+</div>
+
+<div class="question-number" id="questionNumber">
+QUESTION 1 / 10
+</div>
+
+<div class="question" id="question">
+Loading...
+</div>
+
+<div class="options" id="options">
+</div>
+
+<div class="bottom">
+
+<button class="next" onclick="nextQuestion()">
+Next →
+</button>
+
+</div>
+
+</div>
+
+<div class="result" id="result" style="display:none;">
+<h2 id="finalScore">0%</h2>
+<p id="finalText"></p>
+</div>
+
+</div>
+
+<script>
+
+const ALL_QUESTIONS = [
+
+{
+q:"What is hyperthermia?",
+opts:[
+"Temperature over 38.5°C",
+"Low body temperature",
+"Normal temperature",
+"Cold sensation"
+],
+ans:0
+},
+
+{
+q:"What is pathognomonic?",
+opts:[
+"A disease",
+"A procedure",
+"A typical sign of disease",
+"A medicine"
+],
+ans:2
+},
+
+{
+q:"BMI = 31 is classified as:",
+opts:[
+"Normal",
+"Underweight",
+"Overweight",
+"Obesity"
+],
+ans:3
+},
+
+{
+q:"Normal respiratory rate is:",
+opts:[
+"12-18/min",
+"20-30/min",
+"35/min",
+"8/min"
+],
+ans:0
+},
+
+{
+q:"What is orthopnea?",
+opts:[
+"Dyspnea while standing",
+"Dyspnea while running",
+"Dyspnea while lying down",
+"Dyspnea while eating"
+],
+ans:2
+},
+
+{
+q:"What is pneumothorax?",
+opts:[
+"Water in pleural space",
+"Blood in pleural space",
+"Air in pleural space",
+"Pus in pleural space"
+],
+ans:2
+},
+
+{
+q:"What is pleural effusion?",
+opts:[
+"Air in pleural space",
+"Water in pleural space",
+"Blood in lung",
+"Nothing"
+],
+ans:1
+},
+
+{
+q:"Normal blood pressure is:",
+opts:[
+"120/80 mmHg",
+"200/100 mmHg",
+"50/30 mmHg",
+"170/120 mmHg"
+],
+ans:0
+},
+
+{
+q:"Which instrument measures blood pressure?",
+opts:[
+"Thermometer",
+"Stethoscope",
+"Sphygmomanometer",
+"Microscope"
+],
+ans:2
+},
+
+{
+q:"Which instrument is used to hear body sounds?",
+opts:[
+"Stethoscope",
+"Thermometer",
+"Pulse oximeter",
+"Scalpel"
+],
+ans:0
+},
+
+{
+q:"What is jaundice?",
+opts:[
+"Blue skin",
+"Yellow discoloration",
+"Red skin",
+"Black skin"
+],
+ans:1
+},
+
+{
+q:"What is edema?",
+opts:[
+"Swelling",
+"Pain",
+"Fever",
+"Cough"
+],
+ans:0
+},
+
+{
+q:"What is tachycardia?",
+opts:[
+"Slow heart rate",
+"Fast heart rate",
+"No pulse",
+"Low blood pressure"
+],
+ans:1
+},
+
+{
+q:"What is bradycardia?",
+opts:[
+"Fast heart rate",
+"Normal pulse",
+"Slow heart rate",
+"High fever"
+],
+ans:2
+},
+
+{
+q:"What is hemoglobin?",
+opts:[
+"Protein carrying oxygen",
+"Bone cell",
+"Skin pigment",
+"Digestive enzyme"
+],
+ans:0
+},
+
+{
+q:"Which gland produces insulin?",
+opts:[
+"Thyroid",
+"Pancreas",
+"Adrenal",
+"Pituitary"
+],
+ans:1
+},
+
+{
+q:"Which disease causes high blood sugar?",
+opts:[
+"Asthma",
+"Diabetes mellitus",
+"Pneumonia",
+"Tuberculosis"
+],
+ans:1
+},
+
+{
+q:"Which solution is isotonic?",
+opts:[
+"Normal saline 0.9%",
+"Dextrose 50%",
+"Pure water",
+"Hypertonic saline"
+],
+ans:0
+},
+
+{
+q:"What is Murphy sign related to?",
+opts:[
+"Appendicitis",
+"Cholecystitis",
+"Fracture",
+"Meningitis"
+],
+ans:1
+},
+
+{
+q:"What is Kernig sign used for?",
+opts:[
+"Meningitis",
+"Pneumonia",
+"Asthma",
+"Kidney stone"
+],
+ans:0
+}
+
+];
+
+while(ALL_QUESTIONS.length < 150){
+
+ALL_QUESTIONS.push(
+...ALL_QUESTIONS.slice(0,20)
+);
+
+}
+
+ALL_QUESTIONS.length = 150;
+
+let questions = [];
+let current = 0;
+let correct = 0;
+let wrong = 0;
+
+function shuffle(array){
+
+for(let i=array.length-1;i>0;i--){
+
+const j=Math.floor(Math.random()*(i+1));
+
+[array[i],array[j]]=[array[j],array[i]];
+
+}
+
+return array;
+
+}
+
+function startQuiz(){
+
+const amount =
+parseInt(document.getElementById("amount").value);
+
+questions =
+shuffle([...ALL_QUESTIONS]).slice(0,amount);
+
+current = 0;
+correct = 0;
+wrong = 0;
+
+document.getElementById("correct").textContent = 0;
+document.getElementById("wrong").textContent = 0;
+
+document.querySelector(".quiz-box").style.display="block";
+document.getElementById("result").style.display="none";
+
+showQuestion();
+
+}
+
+function showQuestion(){
+
+const q = questions[current];
+
+document.getElementById("questionNumber").innerHTML =
+`QUESTION ${current+1} / ${questions.length}`;
+
+document.getElementById("question").innerHTML = q.q;
+
+const progress =
+((current)/questions.length)*100;
+
+document.getElementById("progressFill").style.width =
+progress + "%";
+
+const optionsDiv =
+document.getElementById("options");
+
+optionsDiv.innerHTML = "";
+
+q.opts.forEach((opt,index)=>{
+
+const btn =
+document.createElement("button");
+
+btn.classList.add("option");
+
+btn.innerHTML =
+`<strong>${String.fromCharCode(65+index)}.</strong> ${opt}`;
+
+btn.onclick = ()=>selectAnswer(index,btn);
+
+optionsDiv.appendChild(btn);
+
+});
+
+}
+
+function selectAnswer(index,btn){
+
+const q = questions[current];
+
+const buttons =
+document.querySelectorAll(".option");
+
+buttons.forEach(b=>b.disabled=true);
+
+if(index===q.ans){
+
+btn.classList.add("correct");
+
+correct++;
+
+document.getElementById("correct").textContent =
+correct;
+
+}else{
+
+btn.classList.add("wrong");
+
+buttons[q.ans].classList.add("correct");
+
+wrong++;
+
+document.getElementById("wrong").textContent =
+wrong;
+
+}
+
+}
+
+function nextQuestion(){
+
+current++;
+
+if(current>=questions.length){
+
+showResult();
+
+}else{
+
+showQuestion();
+
+}
+
+}
+
+function showResult(){
+
+document.querySelector(".quiz-box").style.display="none";
+
+document.getElementById("result").style.display="block";
+
+const score =
+Math.round((correct/questions.length)*100);
+
+document.getElementById("finalScore").innerHTML =
+score + "%";
+
+let text = "";
+
+if(score>=90){
+
+text = "Excellent work ✨";
+
+}else if(score>=70){
+
+text = "Very Good 🌸";
+
+}else if(score>=50){
+
+text = "Good effort 📚";
+
+}else{
+
+text = "Keep studying 💪";
+
+}
+
+document.getElementById("finalText").innerHTML =
+`
+${text}
+<br><br>
+Correct: ${correct}
+<br>
+Wrong: ${wrong}
+`;
+
+}
+
+startQuiz();
+
+</script>
+
+</body>
+</html>
